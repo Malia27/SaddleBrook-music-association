@@ -9,13 +9,21 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
+
 @app.route("/")
 def home():
     return render_template("base.html")
 
+
 @app.route("/mission")
 def mission():
     return render_template("mission.html")
+
+
+@app.route("/events")
+def events():
+    return render_template("events.html")
+
 
 @app.route("/send_inquiry", methods=["GET", "POST"])
 def send_inquiry():
@@ -32,11 +40,14 @@ def send_inquiry():
         db.session.add(inquiry)
         db.session.commit()
 
-        flash("Inquiry submitted successfully! The team will review your inquiry and contact you soon.",
-            "success",)
+        flash(
+            "Inquiry submitted successfully! The team will review your inquiry and contact you soon.",
+            "success",
+        )
         return redirect(url_for("send_inquiry"))
 
     return render_template("send_inquiry.html")
+
 
 if __name__ == "__main__":
     with app.app_context():

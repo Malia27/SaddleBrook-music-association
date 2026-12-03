@@ -5,40 +5,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit Funding Inquiry</title>
     <style>
+        :root {
+            --navy-blue: #14213d;
+            --navy-light: #23395d;
+            --gold: #d4af37;
+            --gold-bright: #eab308;
+            --gold-tint: #fefce8;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+        }
         body {
             font-family: system-ui, -apple-system, sans-serif;
-            background-color: #f4f6f9;
-            color: #1f2937;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             margin: 0;
             padding: 2rem 1rem;
         }
         .container {
             max-width: 600px;
             margin: 0 auto;
-            background: #ffffff;
+            background: var(--white);
             padding: 2rem;
             border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
         }
         nav {
             margin-bottom: 1.5rem;
             padding-bottom: 0.75rem;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e2e8f0;
         }
         nav a {
             margin-right: 1rem;
             text-decoration: none;
-            color: #2563eb;
-            font-weight: 500;
+            color: var(--navy-blue);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--gold);
         }
         h1 {
             margin-top: 0;
             font-size: 1.5rem;
+            color: var(--navy-blue);
         }
         .alert-success {
-            background-color: #d1fae5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
+            background-color: var(--gold-tint);
+            color: var(--navy-blue);
+            border: 1px solid var(--gold);
             padding: 0.85rem 1rem;
             border-radius: 6px;
             margin-bottom: 1.5rem;
@@ -51,6 +68,7 @@
             font-weight: 600;
             margin-bottom: 0.4rem;
             font-size: 0.95rem;
+            color: var(--navy-blue);
         }
         input[type="text"],
         input[type="email"],
@@ -59,28 +77,42 @@
         textarea {
             width: 100%;
             padding: 0.65rem;
-            border: 1px solid #d1d5db;
+            border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 1rem;
+            color: var(--text-dark);
+            background-color: var(--white);
             box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--navy-blue);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
         }
         textarea {
             resize: vertical;
             min-height: 110px;
         }
         button {
-            background-color: #2563eb;
-            color: #ffffff;
-            border: none;
+            background-color: var(--navy-blue);
+            color: var(--white);
+            border: 2px solid var(--navy-blue);
             padding: 0.75rem 1.5rem;
             font-size: 1rem;
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
             width: 100%;
+            transition: all 0.2s ease;
         }
         button:hover {
-            background-color: #1d4ed8;
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--navy-blue);
         }
     </style>
 </head>
@@ -89,6 +121,7 @@
         <nav>
             <a href="{{ url_for('home') }}">Home</a>
             <a href="{{ url_for('mission') }}">Mission</a>
+            <a href="{{ url_for('events') }}">Events</a>
             <a href="{{ url_for('send_inquiry') }}">Send Inquiry</a>
         </nav>
 
@@ -101,9 +134,6 @@
                 {% endfor %}
             {% endif %}
         {% endwith %}
-
-
-
 
         <form action="{{ url_for('send_inquiry') }}" method="POST">
             <div class="form-group">

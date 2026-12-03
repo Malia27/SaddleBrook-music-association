@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Events - Saddle Brook Music Association</title>
+    <style>
+        :root {
+            --navy-blue: #14213d;
+            --navy-light: #23395d;
+            --gold: #d4af37;
+            --gold-bright: #eab308;
+            --gold-tint: #fefce8;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 2px 10px rgba(20, 33, 61, 0.08);
+        }
+        nav {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--navy-blue);
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        nav a:hover {
+            color: var(--gold);
+        }
+        nav a.active {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        .page-header {
+            margin-bottom: 1.5rem;
+        }
+        h1 {
+            margin: 0 0 0.4rem 0;
+            font-size: 1.75rem;
+            color: var(--navy-blue);
+        }
+        .subtitle {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Filter / Tab Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .tab-btn {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .tab-btn:hover {
+            background-color: var(--gold-tint);
+            border-color: var(--gold);
+        }
+        .tab-btn.active {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            border-color: var(--navy-blue);
+        }
+        .grade-filter {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+        .grade-filter:focus {
+            outline: none;
+            border-color: var(--navy-blue);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.25);
+        }
+        /* Event Sections */
+        .section-heading {
+            font-size: 1.25rem;
+            color: var(--navy-blue);
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .events-section {
+            margin-bottom: 2.5rem;
+        }
+        .events-section:last-child {
+            margin-bottom: 0;
+        }
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        /* Event Cards */
+        .event-card {
+            display: flex;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: var(--white);
+            transition: box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .event-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 12px rgba(20, 33, 61, 0.06);
+        }
+        .event-card.past {
+            background-color: #f8fafc;
+        }
+        .date-box {
+            min-width: 72px;
+            height: 76px;
+            background-color: var(--gold-tint);
+            border: 1px solid var(--gold);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .event-card.past .date-box {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        .date-month {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--navy-light);
+            letter-spacing: 0.05em;
+        }
+        .event-card.past .date-month {
+            color: var(--text-muted);
+        }
+        .date-day {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+            line-height: 1.1;
+        }
+        .event-card.past .date-day {
+            color: var(--text-dark);
+        }
+        .date-year {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+        .event-details {
+            flex: 1;
+        }
+        .event-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        .event-title {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--navy-blue);
+        }
+        .badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
+            border-radius: 9999px;
+        }
+        .badge-upcoming {
+            background-color: var(--gold-tint);
+            color: var(--navy-blue);
+            border: 1px solid var(--gold);
+        }
+        .badge-past {
+            background-color: #e2e8f0;
+            color: var(--text-muted);
+        }
+        .badge-grade {
+            background-color: #f1f5f9;
+            color: var(--navy-light);
+            border: 1px solid #cbd5e1;
+        }
+        .event-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .event-description {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            background-color: var(--bg-light);
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .event-card {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            .date-box {
+                flex-direction: row;
+                width: 100%;
+                height: auto;
+                padding: 0.4rem;
+                gap: 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('mission') }}">Mission</a>
+            <a href="{{ url_for('events') }}" class="active">Events</a>
+            <a href="{{ url_for('send_inquiry') }}">Send Inquiry</a>
+        </nav>
+
+        <div class="page-header">
+            <h1>Saddle Brook K–12 Music Events</h1>
+            <p class="subtitle">Performances, concerts, and recitals supporting young musicians across Saddle Brook schools.</p>
+        </div>
+
+        <div class="controls">
+            <div class="filter-tabs" role="tablist">
+                <button class="tab-btn active" data-filter="all">All Events</button>
+                <button class="tab-btn" data-filter="upcoming">Upcoming Events</button>
+                <button class="tab-btn" data-filter="past">Past Events</button>
+            </div>
+
+            <select id="gradeFilter" class="grade-filter" aria-label="Filter by grade level">
+                <option value="all">All Grade Levels (K–12)</option>
+                <option value="elementary">Elementary (K–4)</option>
+                <option value="middle">Middle School (5–8)</option>
+                <option value="high">High School (9–12)</option>
+                <option value="district">District-Wide (K–12)</option>
+            </select>
+        </div>
+
+        <!-- UPCOMING EVENTS SECTION -->
+        <section class="events-section" id="upcomingSection">
+            <h2 class="section-heading">Upcoming Events</h2>
+            <div class="event-list">
+
+                <article class="event-card upcoming" data-status="upcoming" data-grade="high">
+                    <div class="date-box">
+                        <span class="date-month">Dec</span>
+                        <span class="date-day">17</span>
+                        <span class="date-year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">High School Winter Wind &amp; Choir Concert</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades 9–12</span>
+                                <span class="badge badge-upcoming">Upcoming</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 7:00 PM – 8:45 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook High School Auditorium</span>
+                        </div>
+                        <p class="event-description">
+                            Join the Concert Band, Jazz Ensemble, and High School Chorale for an evening of seasonal classics and contemporary wind literature. Admission is free; donations support student instrument repairs.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card upcoming" data-status="upcoming" data-grade="middle">
+                    <div class="date-box">
+                        <span class="date-month">Jan</span>
+                        <span class="date-day">21</span>
+                        <span class="date-year">2027</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">Middle School Winter Strings &amp; Percussion Showcase</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades 5–8</span>
+                                <span class="badge badge-upcoming">Upcoming</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 6:30 PM – 8:00 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook Middle School Gymnasium</span>
+                        </div>
+                        <p class="event-description">
+                            Students in grades 5 through 8 present their winter repertoire featuring string ensembles, beginner percussion groups, and combined orchestra pieces.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card upcoming" data-status="upcoming" data-grade="elementary">
+                    <div class="date-box">
+                        <span class="date-month">Mar</span>
+                        <span class="date-day">11</span>
+                        <span class="date-year">2027</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">Elementary Music In Our Schools Month Sing-Along</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades K–4</span>
+                                <span class="badge badge-upcoming">Upcoming</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 6:00 PM – 7:15 PM</span>
+                            <span><strong>Location:</strong> Helen I. Smith Elementary Multi-Purpose Room</span>
+                        </div>
+                        <p class="event-description">
+                            A joint celebration bringing together young vocalists and Orff instrument ensembles from Franklin, Long Memorial, and Smith Elementary Schools.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card upcoming" data-status="upcoming" data-grade="district">
+                    <div class="date-box">
+                        <span class="date-month">May</span>
+                        <span class="date-day">14</span>
+                        <span class="date-year">2027</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">Annual K–12 District Spring Music Festival</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">District-Wide (K–12)</span>
+                                <span class="badge badge-upcoming">Upcoming</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 5:30 PM – 9:00 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook High School Athletic Field &amp; Auditorium</span>
+                        </div>
+                        <p class="event-description">
+                            Our flagship community event highlighting every musical ensemble across the district, complete with outdoor marching band previews, solo recitals, and a community bake sale.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PAST EVENTS SECTION -->
+        <section class="events-section" id="pastSection">
+            <h2 class="section-heading">Past Events</h2>
+            <div class="event-list">
+
+                <article class="event-card past" data-status="past" data-grade="high">
+                    <div class="date-box">
+                        <span class="date-month">Oct</span>
+                        <span class="date-day">24</span>
+                        <span class="date-year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">Saddle Brook Marching Band Home Field Showcase</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades 9–12</span>
+                                <span class="badge badge-past">Completed</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 6:30 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook High School Stadium</span>
+                        </div>
+                        <p class="event-description">
+                            The Falcon Marching Band and Color Guard performed their full 2026 competitive field show under the stadium lights for families, alumni, and local sponsors.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card past" data-status="past" data-grade="district">
+                    <div class="date-box">
+                        <span class="date-month">Sep</span>
+                        <span class="date-day">19</span>
+                        <span class="date-year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">District Instrument Petting Zoo &amp; Rental Night</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">District-Wide (K–12)</span>
+                                <span class="badge badge-past">Completed</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 4:00 PM – 7:00 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook Middle School Cafeteria</span>
+                        </div>
+                        <p class="event-description">
+                            Beginning band and orchestra students tested flutes, clarinets, trumpets, violins, and cellos with guidance from music faculty and high school student mentors.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card past" data-status="past" data-grade="elementary">
+                    <div class="date-box">
+                        <span class="date-month">May</span>
+                        <span class="date-day">28</span>
+                        <span class="date-year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">4th Grade Beginner Band &amp; Recorder Debut</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades K–4</span>
+                                <span class="badge badge-past">Completed</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 6:30 PM</span>
+                            <span><strong>Location:</strong> Franklin Elementary Auditorium</span>
+                        </div>
+                        <p class="event-description">
+                            Fourth-grade musicians celebrated their first year of instrumental instruction with ensemble selections and solo demonstrations for parents and faculty.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="event-card past" data-status="past" data-grade="middle">
+                    <div class="date-box">
+                        <span class="date-month">Apr</span>
+                        <span class="date-day">16</span>
+                        <span class="date-year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-top-row">
+                            <h3 class="event-title">Middle School Spring Choral &amp; Jazz Night</h3>
+                            <div class="badges">
+                                <span class="badge badge-grade">Grades 5–8</span>
+                                <span class="badge badge-past">Completed</span>
+                            </div>
+                        </div>
+                        <div class="event-meta">
+                            <span><strong>Time:</strong> 7:00 PM</span>
+                            <span><strong>Location:</strong> Saddle Brook High School Auditorium</span>
+                        </div>
+                        <p class="event-description">
+                            An evening featuring the 6th–8th Grade Select Choir and Middle School Jazz Lab performing Broadway medleys, pop arrangements, and swing standards.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <div class="empty-state" id="emptyState">
+            No events match your selected filters. Try choosing a different grade level or time frame.
+        </div>
+    </div>
+
+    <script>
+        const tabButtons = document
