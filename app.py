@@ -48,6 +48,10 @@ def send_inquiry():
 
     return render_template("send_inquiry.html")
 
+@app.route("/gallery")
+def gallery():
+    return render_template("gallery.html")
+
 
 if __name__ == "__main__":
     with app.app_context():
